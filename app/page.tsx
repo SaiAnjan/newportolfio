@@ -76,6 +76,10 @@ const allowedShowcaseExtensions = new Set([
   ".mp4",
 ]);
 const showcaseExtensionPriority = [".json", ".mp4", ".webm", ".avif", ".webp", ".jpg", ".jpeg", ".png", ".gif"] as const;
+const showcaseAltByFilename: Record<string, string> = {
+  "anjani_telugu_type_specimen.jpg":
+    "Anjani custom Telugu typeface alphabet specimen with Latin transliterations",
+};
 
 export type ShowcaseMediaType = "image" | "gif" | "lottie" | "video";
 
@@ -171,7 +175,7 @@ async function getShowcaseImages(): Promise<ShowcaseImage[]> {
 
         return {
           src: shouldVersionSource ? withVersion(sourcePath) : sourcePath,
-          alt: readableName || "Showcase work",
+          alt: showcaseAltByFilename[entry.name] || readableName || "Showcase work",
           mediaType,
           poster,
         };
