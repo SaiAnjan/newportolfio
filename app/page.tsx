@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Coffee, Mail } from "lucide-react";
+import { Coffee, Mail, Route } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { readdir, stat } from "node:fs/promises";
@@ -275,6 +275,25 @@ export default async function Home() {
 
         <section id="wip" className="scroll-mt-24 space-y-4 pb-12">
           <h2 className="text-base font-semibold tracking-tight text-primary">Work in progress</h2>
+          <article className="space-y-3 rounded-md border border-primary/20 bg-background/85 p-4 transition-colors hover:bg-white">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-primary/20 bg-primary/5" aria-hidden>
+                <Route className="h-5 w-5 text-primary" />
+              </div>
+              <div className="min-w-0 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-medium">India, by highway number</p>
+                  <Badge variant="outline">Interactive map</Badge>
+                  <Badge variant="secondary">Early prototype</Badge>
+                </div>
+                <p className="text-xs leading-relaxed text-foreground/75">A schematic field guide to India&apos;s rationalised National Highway numbers, cities, directions and surprising connections.</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-primary/10 pt-3 text-xs text-foreground/60">
+              <Link href="/wip/highways" className="font-medium text-primary hover:underline">Explore the highway map →</Link>
+              <span>City junctions, route reels &amp; fact layers</span>
+            </div>
+          </article>
           <article className="space-y-3 rounded-md border border-primary/20 bg-background/85 p-4 transition-colors hover:bg-white">
             <div className="flex items-start gap-3">
               <div
