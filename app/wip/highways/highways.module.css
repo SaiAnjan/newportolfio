@@ -52,17 +52,33 @@
   grid-column: 1 / -1;
 }
 
-.stateBorders {
-  fill: none;
-  stroke: #333a44;
-  stroke-width: 2;
-  stroke-dasharray: 6 4;
-  pointer-events: none;
-}
-
 .city .cityTarget {
   fill: transparent;
   stroke: none;
+}
+
+.highwayBadge rect {
+  fill: #ffd84f;
+  stroke: #55420a;
+  stroke-width: 1.5;
+}
+
+.highwayBadge text {
+  fill: #17212b;
+  font: 700 14px/1 system-ui, sans-serif;
+}
+
+.routeHitArea {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 24;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.routeActive:focus-visible .routeHitArea {
+  stroke: #17212b;
+  stroke-opacity: .25;
 }
 
 .city:hover .cityTarget,
@@ -71,4 +87,128 @@
   fill: transparent;
   stroke: #17212b;
   stroke-width: 1;
+}
+
+.citySelected .cityHalo {
+  fill: #ffe28a;
+  fill-opacity: 0.65;
+  stroke: #17212b;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.city .cityLabel {
+  fill: #17212b;
+  stroke: #fff;
+  stroke-width: 5px;
+  paint-order: stroke;
+  font: 700 16px/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.city .routeCityLabel {
+  fill: #17212b;
+  stroke: #fff;
+  stroke-width: 3px;
+  paint-order: stroke;
+  font: 500 13px/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.cityConnections {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  border-bottom: 1px solid #c9c4b9;
+}
+
+.cityConnections h2 {
+  font: 1.25rem Georgia, serif;
+}
+
+.timeline { margin-top: .75rem; }
+
+.highwayTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-top: .5rem;
+}
+
+.highwayTabs button {
+  padding: .28rem .42rem;
+  border: 1px solid #c9c4b9;
+  border-radius: .25rem;
+  font-size: .8rem;
+}
+
+.highwayTabs button[aria-selected="true"] {
+  color: white;
+  background: #17212b;
+}
+
+.routeTimelines {
+  max-height: clamp(9rem, 26vh, 19rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  margin-top: .65rem;
+  padding: .25rem .5rem .35rem .15rem;
+}
+
+@media (min-width: 951px) {
+  .titleBlock h1 {
+    font-size: clamp(2.3rem, 3.55vw, 3.75rem);
+    white-space: nowrap;
+  }
+  .workspace { align-items: start; }
+  .page .map { height: min(65vh, 760px); }
+  .mapPanel { position: sticky; top: .5rem; }
+}
+.routeTimelines > div { --dot: #69665f; }
+.routeTimelines > .north-south { --dot: var(--blue); }
+.routeTimelines > .east-west { --dot: var(--red); }
+.routeTimelines h3 { font-weight: 700; }
+.traceStatus { color: #57534e; font-size: .8rem; }
+
+.timeline li {
+  position: relative;
+  padding: 0 0 .75rem 1.25rem;
+}
+
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li[aria-current="location"] strong {
+  background: #ffe28a;
+  border-radius: .2rem;
+  padding: .1rem .3rem;
+}
+
+.timeline li[aria-current="location"]::before {
+  background: #ffcc47;
+  outline: 1px solid #17212b;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: .44rem;
+  left: .1rem;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: .99rem;
+  bottom: -.44rem;
+  left: .34rem;
+  border-left: 1px solid #c9c4b9;
+}
+
+.timeline li span {
+  display: block;
+  font-size: .8rem;
+  color: #57534e;
 }

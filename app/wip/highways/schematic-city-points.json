@@ -1,0 +1,13 @@
+{
+  "image": "/images/highway-schematic.jpg",
+  "width": 937,
+  "height": 1024,
+  "notes": "Manually read marker centers in original schematic image pixels. These points are separate from the route inventory and cover the initial NH 65 check.",
+  "points": {
+    "Pune": [187, 622],
+    "Solapur": [257, 663],
+    "Hyderabad": [338, 685],
+    "Vijayawada": [409, 726],
+    "Machilipatnam": [425, 735]
+  }
+}
